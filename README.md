@@ -6,6 +6,9 @@ device it was created on, encrypted with a key derived from your master password
 **Use the web app now:** <https://mrburnzz.github.io/Burn-Locker/> (on Android, open it in Chrome and
 choose **Install app**).
 
+**Download the Windows app:** get the `.exe` from [Releases](https://github.com/MrBurnZZ/Burn-Locker/releases).
+It is a test version and isn't signed, so Windows will warn you: **More info > Run anyway**.
+
 | Platform | Folder | Status |
 |---|---|---|
 | Browser extension (Chrome/Edge, Manifest V3) | [`extension/`](extension/) | Working |

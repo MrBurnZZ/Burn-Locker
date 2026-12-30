@@ -35,7 +35,7 @@ jobs:
         shell: pwsh
         run: |
           $xml = [xml](Get-Content windows/BurnLocker/BurnLocker.csproj)
-          $version = ($xml.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
+          $version = $xml.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
           Copy-Item publish/BurnLocker.exe "BurnLocker-$version-win-x64.exe"
           "EXE_NAME=BurnLocker-$version-win-x64.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
 
