@@ -89,6 +89,21 @@ struct PasswordOptionsView: View {
             typeToggle("Lowercase (a\u{2013}z)", \.lowercase)
             typeToggle("Numbers (0\u{2013}9)", \.numbers)
             typeToggle("Symbols (!@#$)", \.symbols)
+            if limitApplies {
+                Text("Max symbols: \(state.password.maxSymbols)")
+                    .font(.subheadline)
+                Slider(
+                    value: Binding(
+                        get: { Double(state.password.maxSymbols) },
+                        set: { newValue in
+                            state.password.maxSymbols = Int(newValue.rounded())
+                            onChange()
+                        }
+                    ),
+                    in: 1...Double(Tools.passwordMaxSymbols),
+                    step: 1
+                )
+            }
             Toggle("Avoid look-alike characters (I l 1 O 0)", isOn: Binding(
                 get: { state.password.avoidAmbiguous },
                 set: { newValue in
@@ -97,6 +112,12 @@ struct PasswordOptionsView: View {
                 }
             ))
         }
+    }
+
+    /// The limit means nothing with symbols off, or when they are the only type.
+    private var limitApplies: Bool {
+        let o = state.password
+        return o.symbols && (o.uppercase || o.lowercase || o.numbers)
     }
 
     private func typeToggle(_ title: String, _ keyPath: WritableKeyPath<PasswordOptions, Bool>) -> some View {

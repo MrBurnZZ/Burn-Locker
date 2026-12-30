@@ -27,6 +27,7 @@ Open **Tools** from the main screen (Windows: toolbar button; iOS: the menu at t
 
 - Password: change length and character types; every option change makes a new password; Copy works.
   Turning off the last character type is not allowed.
+- Max symbols: set it to 1 and Generate a few times; each password should have exactly one symbol.
 - Passphrase: change word count, separator, capitals, number.
 - Username: try all three styles.
 - Strength: type `password`, `Tr0ub4dor&3`, a 20-character random password; the bar and tips should change.

@@ -8,7 +8,7 @@
 // IndexedDB, which is a completely separate storage system from the
 // Cache API used here.
 
-const CACHE_NAME = 'burn-locker-shell-v4';
+const CACHE_NAME = 'burn-locker-shell-v5';
 const APP_SHELL = [
   './',
   './index.html',

@@ -38,6 +38,27 @@ public class ToolsTests
         }
     }
 
+    [Theory]
+    [InlineData(1)]
+    [InlineData(3)]
+    [InlineData(10)]
+    public void Password_NeverUsesMoreSymbolsThanTheLimit(int max)
+    {
+        var counts = Enumerable.Range(0, 300)
+            .Select(_ => Tools.GeneratePassword(new PasswordOptions { Length = 64, MaxSymbols = max }).Count(c => !char.IsLetterOrDigit(c)))
+            .ToList();
+        Assert.Equal(max, counts.Max());
+        Assert.True(counts.Min() >= 1);
+    }
+
+    [Fact]
+    public void Password_SymbolLimit_IsIgnoredWhenSymbolsAreTheOnlyType()
+    {
+        string p = Tools.GeneratePassword(new PasswordOptions { Length = 20, MaxSymbols = 2, Uppercase = false, Lowercase = false, Numbers = false });
+        Assert.Equal(20, p.Length);
+        Assert.All(p, c => Assert.False(char.IsLetterOrDigit(c)));
+    }
+
     [Fact]
     public void Password_ThrowsWithNoTypes_AndClampsLength()
     {

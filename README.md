@@ -32,8 +32,8 @@ after 15 minutes without use. The differences:
 
 Everything is generated on the device and never saved or sent anywhere. Settings reset when the app closes.
 
-- **Password generator:** length, character types, and a "no look-alike characters" switch. The Generate
-  button on the add/edit screen opens it inline.
+- **Password generator:** length, character types, a limit on how many symbols are used, and a
+  "no look-alike characters" switch. The Generate button on the add/edit screen opens it inline.
 - **Passphrase generator:** 3-12 words from the EFF large wordlist, with separator, capitals and number options.
 - **Username generator:** two words, random letters and digits, or an email-alias tag.
 - **Strength meter:** on the Tools screen and under the password field when editing a login. It is an

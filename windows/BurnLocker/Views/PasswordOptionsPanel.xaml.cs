@@ -30,7 +30,10 @@ public partial class PasswordOptionsPanel : UserControl
         LowerBox.IsChecked = Shared.Lowercase;
         NumbersBox.IsChecked = Shared.Numbers;
         SymbolsBox.IsChecked = Shared.Symbols;
+        MaxSymbolsSlider.Value = Shared.MaxSymbols;
+        MaxSymbolsValue.Text = Shared.MaxSymbols.ToString();
         AmbiguousBox.IsChecked = Shared.AvoidAmbiguous;
+        SyncMaxSymbols();
         _ready = true;
     }
 
@@ -45,6 +48,22 @@ public partial class PasswordOptionsPanel : UserControl
         LengthValue.Text = Shared.Length.ToString();
         Changed?.Invoke();
     }
+
+    private void OnMaxSymbolsChanged(object sender, RoutedPropertyChangedEventArgs<double> e)
+    {
+        if (!_ready)
+        {
+            return;
+        }
+
+        Shared.MaxSymbols = (int)Math.Round(MaxSymbolsSlider.Value);
+        MaxSymbolsValue.Text = Shared.MaxSymbols.ToString();
+        Changed?.Invoke();
+    }
+
+    /// <summary>The limit means nothing with symbols off, or when they are the only type.</summary>
+    private void SyncMaxSymbols() =>
+        MaxSymbolsRow.IsEnabled = Shared.Symbols && (Shared.Uppercase || Shared.Lowercase || Shared.Numbers);
 
     private void OnTypeClick(object sender, RoutedEventArgs e)
     {
@@ -65,6 +84,7 @@ public partial class PasswordOptionsPanel : UserControl
             Shared.Symbols = SymbolsBox.IsChecked == true;
         }
 
+        SyncMaxSymbols();
         Changed?.Invoke();
     }
 }

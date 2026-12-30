@@ -48,6 +48,11 @@ enum ToolsSelfTest {
             && !p.contains(where: { "Il1O0".contains($0) })
         record("Password generator (all types, no look-alikes)", pwOK)
 
+        all.maxSymbols = 2
+        let limited = Tools.generatePassword(all)
+        let symbolCount = limited.filter { "!@#$%^&*()-_=+[]{}".contains($0) }.count
+        record("Password generator (at most 2 symbols)", limited.count == 64 && symbolCount >= 1 && symbolCount <= 2)
+
         var digitsOnly = PasswordOptions()
         digitsOnly.length = 12
         digitsOnly.uppercase = false

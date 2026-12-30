@@ -22,6 +22,8 @@ public sealed class PasswordOptions
     public bool Lowercase { get; set; } = true;
     public bool Numbers { get; set; } = true;
     public bool Symbols { get; set; } = true;
+    /// <summary>Most special characters to use (at least one while Symbols is on). Can't apply when symbols are the only type.</summary>
+    public int MaxSymbols { get; set; } = 4;
     /// <summary>Drops I, l, 1, O and 0 — easy to misread when typed from a screen.</summary>
     public bool AvoidAmbiguous { get; set; } = true;
 }
@@ -127,9 +129,17 @@ public static class Tools
 
         int len = Math.Min(PasswordMaxLength, Math.Max(sets.Count, o.Length));
         string all = string.Concat(sets);
+        string plain = string.Concat(sets.Where(s => s != Symbols));
+        int symbolsLeft = plain.Length > 0 ? Math.Max(1, o.MaxSymbols) - 1 : int.MaxValue;
         var chars = new List<char>(len);
         foreach (string set in sets) chars.Add(set[RandomInt(set.Length)]);
-        while (chars.Count < len) chars.Add(all[RandomInt(all.Length)]);
+        while (chars.Count < len)
+        {
+            string from = symbolsLeft > 0 ? all : plain;
+            char c = from[RandomInt(from.Length)];
+            if (Symbols.Contains(c)) symbolsLeft--;
+            chars.Add(c);
+        }
         Shuffle(chars);
         return new string(chars.ToArray());
     }

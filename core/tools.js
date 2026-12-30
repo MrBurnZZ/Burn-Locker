@@ -44,6 +44,7 @@ function shuffleInPlace(arr) {
 
 export const PASSWORD_MIN_LENGTH = 6;
 export const PASSWORD_MAX_LENGTH = 64;
+export const PASSWORD_MAX_SYMBOLS = 20; // top of the limit slider
 
 const LOWER = 'abcdefghijklmnopqrstuvwxyz';
 const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -55,6 +56,8 @@ const AMBIGUOUS = 'Il1O0'; // easy to misread when typed from a screen
  * Random password. Every enabled character type is guaranteed to appear at
  * least once; the rest is drawn uniformly from all enabled types, then the
  * whole thing is shuffled. `avoidAmbiguous` drops I, l, 1, O and 0.
+ * `maxSymbols` caps the special characters (always at least one while symbols
+ * are on); it can't apply when symbols are the only type.
  */
 export function generatePassword({
   length = 20,
@@ -62,6 +65,7 @@ export function generatePassword({
   lowercase = true,
   numbers = true,
   symbols = true,
+  maxSymbols = 4,
   avoidAmbiguous = true,
 } = {}) {
   const strip = (s) => (avoidAmbiguous ? [...s].filter((c) => !AMBIGUOUS.includes(c)).join('') : s);
@@ -74,8 +78,15 @@ export function generatePassword({
 
   const len = Math.min(PASSWORD_MAX_LENGTH, Math.max(sets.length, Math.floor(length)));
   const all = sets.join('');
+  const plain = sets.filter((s) => s !== SYMBOLS).join('');
+  let symbolsLeft = plain ? Math.max(1, Math.floor(maxSymbols)) - 1 : Infinity;
   const out = sets.map((s) => s[randomInt(s.length)]);
-  while (out.length < len) out.push(all[randomInt(all.length)]);
+  while (out.length < len) {
+    const from = symbolsLeft > 0 ? all : plain;
+    const c = from[randomInt(from.length)];
+    if (SYMBOLS.includes(c)) symbolsLeft--;
+    out.push(c);
+  }
   return shuffleInPlace(out).join('');
 }
 

@@ -21,6 +21,9 @@ struct PasswordOptions {
     var lowercase: Bool = true
     var numbers: Bool = true
     var symbols: Bool = true
+    /// Most special characters to use (at least one while symbols are on). Can't apply when
+    /// symbols are the only type.
+    var maxSymbols: Int = 4
     /// Drops I, l, 1, O and 0 — easy to misread when typed from a screen.
     var avoidAmbiguous: Bool = true
 }
@@ -69,6 +72,7 @@ struct StrengthResult {
 
 enum Tools {
     static let passwordMinLength = 6
+    static let passwordMaxSymbols = 20 // top of the limit slider
     static let passwordMaxLength = 64
     static let passphraseMinWords = 3
     static let passphraseMaxWords = 12
@@ -141,11 +145,16 @@ enum Tools {
         let length = min(passwordMaxLength, max(sets.count, options.length))
         var all: [Character] = []
         for s in sets { all.append(contentsOf: s) }
+        let plain: [Character] = all.filter { !symbolChars.contains($0) }
+        var symbolsLeft: Int = plain.isEmpty ? Int.max : max(1, options.maxSymbols) - 1
 
         var out: [Character] = []
         for s in sets { out.append(s[randomInt(s.count)]) }
         while out.count < length {
-            out.append(all[randomInt(all.count)])
+            let from: [Character] = symbolsLeft > 0 ? all : plain
+            let c: Character = from[randomInt(from.count)]
+            if symbolChars.contains(c) { symbolsLeft -= 1 }
+            out.append(c)
         }
         return String(shuffled(out))
     }

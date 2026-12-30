@@ -44,6 +44,9 @@ html, body {
   color: var(--text);
 }
 
+/* Until app.js sets the theme, stay black like the loading screen (manifest.json). */
+html:not([data-theme]), html:not([data-theme]) body { background: #000; }
+
 .app {
   max-width: 480px;
   margin: 0 auto;

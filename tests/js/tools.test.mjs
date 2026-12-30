@@ -23,6 +23,18 @@ test('password: only enabled types appear, ambiguous characters avoided', () => 
   const wild = Array.from({ length: 300 }, () => T.generatePassword({ length: 64, avoidAmbiguous: false, symbols: false })).join('');
   assert.match(wild, /[Il1O0]/);
 });
+test('password: never more symbols than the limit, always at least one', () => {
+  const count = (p) => p.replace(/[A-Za-z0-9]/g, '').length;
+  for (const maxSymbols of [1, 3, 10]) {
+    const counts = Array.from({ length: 500 }, () => count(T.generatePassword({ length: 64, maxSymbols })));
+    assert.equal(Math.max(...counts), maxSymbols);
+    assert.ok(Math.min(...counts) >= 1);
+  }
+  assert.equal(count(T.generatePassword({ length: 20, maxSymbols: 0 })), 1);
+  assert.equal(count(T.generatePassword({ length: 20, symbols: false })), 0);
+  const only = T.generatePassword({ length: 20, maxSymbols: 2, uppercase: false, lowercase: false, numbers: false });
+  assert.equal(count(only), 20);
+});
 test('password: needs at least one type; clamps length', () => {
   assert.throws(() => T.generatePassword({ lowercase: false, uppercase: false, numbers: false, symbols: false }));
   assert.equal(T.generatePassword({ length: 500 }).length, T.PASSWORD_MAX_LENGTH);

@@ -12,7 +12,7 @@
 
 import {
   generatePassword, generatePassphrase, generateUsername, estimateStrength,
-  PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, PASSPHRASE_MIN_WORDS, PASSPHRASE_MAX_WORDS,
+  PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, PASSWORD_MAX_SYMBOLS, PASSPHRASE_MIN_WORDS, PASSPHRASE_MAX_WORDS,
   USERNAME_MIN_RANDOM_LENGTH, USERNAME_MAX_RANDOM_LENGTH, USERNAME_MAX_DIGITS,
 } from './tools.js';
 import { EFF_WORDS } from './wordlists.js';
@@ -111,7 +111,7 @@ function select(label, options, get, set, onChange) {
 
 // Shared by the Tools tab and the form's generator panel, so changing a
 // setting in one carries over to the other.
-const passwordOpts = { length: 20, lowercase: true, uppercase: true, numbers: true, symbols: true, avoidAmbiguous: true };
+const passwordOpts = { length: 20, lowercase: true, uppercase: true, numbers: true, symbols: true, maxSymbols: 4, avoidAmbiguous: true };
 
 function passwordOptionControls(onChange) {
   const types = ['uppercase', 'lowercase', 'numbers', 'symbols'];
@@ -119,6 +119,7 @@ function passwordOptionControls(onChange) {
   const guard = (key) => (box) => {
     // never allow every type to be off
     if (!types.some((t) => passwordOpts[t])) { passwordOpts[key] = true; box.checked = true; }
+    syncMaxSymbols();
     onChange();
   };
   const mk = (label, key) => {
@@ -127,10 +128,17 @@ function passwordOptionControls(onChange) {
     return c;
   };
   const len = slider('Length', PASSWORD_MIN_LENGTH, PASSWORD_MAX_LENGTH, () => passwordOpts.length, (v) => { passwordOpts.length = v; }, onChange);
+  const maxSymbols = slider('Max symbols', 1, PASSWORD_MAX_SYMBOLS, () => passwordOpts.maxSymbols, (v) => { passwordOpts.maxSymbols = v; }, onChange);
+  // The limit means nothing with symbols off, or when they are the only type.
+  function syncMaxSymbols() {
+    maxSymbols.input.disabled = !passwordOpts.symbols || !types.some((t) => t !== 'symbols' && passwordOpts[t]);
+  }
+  syncMaxSymbols();
   const el = h('div', { class: 'tools-options' },
     len.row,
     h('div', { class: 'tools-checks' },
       mk('A–Z', 'uppercase'), mk('a–z', 'lowercase'), mk('0–9', 'numbers'), mk('!@#$', 'symbols')),
+    maxSymbols.row,
     checkbox('Avoid look-alike characters (I l 1 O 0)', () => passwordOpts.avoidAmbiguous, (v) => { passwordOpts.avoidAmbiguous = v; }, onChange));
   return el;
 }
