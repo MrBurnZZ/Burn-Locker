@@ -1,0 +1,24 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      Light theme brushes. Every control in the app references these by
+      DynamicResource (never StaticResource, never a literal color) so that
+      swapping this dictionary for Dark.xaml at runtime re-themes the whole
+      app instantly — the WPF equivalent of the extension/webapp's CSS
+      custom properties under :root vs :root[data-theme="dark"].
+      Dark.xaml defines the exact same set of keys; keep the two in sync.
+    -->
+
+    <SolidColorBrush x:Key="WindowBackgroundBrush" Color="#FAFAFA" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="TextBrush" Color="#1A1A1A" />
+    <SolidColorBrush x:Key="MutedTextBrush" Color="#6B6B6B" />
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#E2E2E2" />
+    <SolidColorBrush x:Key="PrimaryBrush" Color="#8B5A82" />
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="#6E4568" />
+    <SolidColorBrush x:Key="DangerBrush" Color="#D64545" />
+    <SolidColorBrush x:Key="DangerDarkBrush" Color="#B23434" />
+    <SolidColorBrush x:Key="InputBackgroundBrush" Color="#FFFFFF" />
+
+</ResourceDictionary>

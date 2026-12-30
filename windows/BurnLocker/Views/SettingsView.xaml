@@ -1,0 +1,49 @@
+<UserControl x:Class="BurnLocker.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Settings" Style="{StaticResource Heading1}" />
+
+            <!-- Appearance -->
+            <TextBlock Text="Appearance" Style="{StaticResource Heading2}" />
+            <TextBlock Text="Theme" Style="{StaticResource FieldLabel}" />
+            <ComboBox x:Name="ThemeCombo" Margin="0,0,0,20" SelectionChanged="OnThemeChanged">
+                <ComboBoxItem Content="Match Windows" />
+                <ComboBoxItem Content="Light" />
+                <ComboBoxItem Content="Dark" />
+            </ComboBox>
+
+            <!-- Auto-start -->
+            <TextBlock Text="Startup" Style="{StaticResource Heading2}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                <CheckBox x:Name="AutoStartToggle" Style="{StaticResource ToggleSwitch}" Checked="OnAutoStartToggled" Unchecked="OnAutoStartToggled" />
+                <TextBlock Text="Launch Burn Locker at sign-in" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource HintText}" Text="Off by default — this is an opt-in choice, not a startup feature." />
+
+            <!-- Security -->
+            <TextBlock Text="Security" Style="{StaticResource Heading2}" Margin="0,10,0,6" />
+            <TextBlock x:Name="DuressStatusText" Style="{StaticResource HintText}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <Button x:Name="SetupDuressButton" Content="Set up duress password" Style="{StaticResource SecondaryButton}" Click="OnSetupDuressClick" />
+                <Button x:Name="RemoveDuressButton" Content="Remove duress password" Style="{StaticResource SecondaryButton}" Click="OnRemoveDuressClick" Visibility="Collapsed" />
+            </StackPanel>
+
+            <!-- Delete vault -->
+            <TextBlock Text="Danger zone" Style="{StaticResource Heading2}" />
+            <TextBlock Style="{StaticResource HintText}"
+                        Text="Permanently deletes this vault's saved logins from this device. There is no undo and nothing is recoverable afterward." />
+            <Button Content="Delete Vault" Style="{StaticResource DangerButton}" HorizontalAlignment="Left" Click="OnDeleteVaultClick" Margin="0,0,0,20" />
+
+            <!-- Legal -->
+            <TextBlock Text="Legal" Style="{StaticResource Heading2}" />
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,20">
+                <Button Content="Terms of Service" Style="{StaticResource LinkButton}" Click="OnTermsOfServiceClick" />
+                <Button Content="Privacy Policy" Style="{StaticResource LinkButton}" Click="OnPrivacyPolicyClick" />
+            </StackPanel>
+
+            <Button Content="Back" Style="{StaticResource LinkButton}" Click="OnBackClick" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

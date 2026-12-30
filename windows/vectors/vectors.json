@@ -1,0 +1,55 @@
+{
+  "lowIterations": {
+    "password": "correct horse battery staple",
+    "saltBase64": "AQIDBAUGBwgJCgsMDQ4PEA==",
+    "iterations": 1000,
+    "iv": "uc5wNUs4JilKGnZx",
+    "ciphertext": "+EhNBngw/JfOtcn2BKn+1jv8FshNr6z+0JXz4ZpR+QzWD9a3jn/Tzm/VuuZ14WNjAmFTHtvVsuu3bJVA4QA9hW8whlAYXtKe4iGLM7uiPTn/U4eAnItqNVMZTvceCu+G/P/Sjma5nT86+jtETrULFiU+DWLLLrnt/7wSbQ1dMVAYDxFHXx+1mAR3+g/u9xU7Rbuk6wOY8De2ZE0=",
+    "expectedPlaintext": {
+      "entries": [
+        {
+          "id": "e1",
+          "title": "Example",
+          "username": "nate",
+          "password": "hunter2",
+          "url": "example.com",
+          "notes": "",
+          "updatedAt": 1700000000000
+        }
+      ]
+    }
+  },
+  "productionIterations": {
+    "password": "Tr0ub4dor&3 correct horse",
+    "saltBase64": "EA8ODQwLCgkIBwYFBAMCAQ==",
+    "iterations": 600000,
+    "iv": "EBRWvw601t3TbACK",
+    "ciphertext": "zZP0bWsQ70ChJGjPjiAqfk2k5rT02RVi77rMnIXp",
+    "expectedPlaintext": {
+      "entries": []
+    }
+  },
+  "wrongPasswordMustFail": {
+    "correctPassword": "the real password",
+    "wrongPassword": "not the real password",
+    "saltBase64": "BQUFBQUFBQUFBQUFBQUFBQ==",
+    "iterations": 1000,
+    "iv": "9mQAEw/jCncTvCq6",
+    "ciphertext": "JfSnT14b+dVlvJyUnoGVTMarSddiQN//75TONxYkSfxSacBFUpCsNT0Ci0JgO2W2lB8xXJPGi8MDoPtvHFeQxGCA8mtkNB51AgWRNtRfkV/yP6tFYN6x+u1z8yhLd6w2FqMsxoaukdX5Fznlns9vwRTnRx8Rf5YiUg=="
+  },
+  "duressVerifier": {
+    "duressPassword": "a totally different password!",
+    "saltBase64": "CQkJCQkJCQkJCQkJCQkJCQ==",
+    "iterations": 1000,
+    "expectedVerifier": "0cz6SPGsUZ3sxufQGyJUem5fY8OxOTV1bspSZHQnu1E="
+  },
+  "realExportFile": {
+    "format": "burn-locker-export",
+    "version": 1,
+    "salt": "/0oMX+mlOw68rMUhnLLOdg==",
+    "iterations": 600000,
+    "iv": "CIfUC+yIuAI2Tqpb",
+    "ciphertext": "oCiwuFnAQPIkU+8qy31pFZKK3NBCPuP7fO9DoEfy4T8NmStaD7flpUF+LfYsAYL85NeRDvmOWvkh03kwDesU8EeFG6I6mLC0Gz0elhEaYKxJqsQ5NwK/6BPR/Lfxv2/4Isc0BLdycw/HxFQNHlbklPw1soJYFvbpU1eGu+0f8a10G2XxC8cdxQ7Pg8WISbCt4i1hg7PpmVvFWFxx2Wi++Qa+zt9Ueeh01/lZrRmypejriEM67RRV0qgIxsOiuBl6wM0ddE1s90WrmT9K6St0MhiNODp1RPFK1rIVnmlV/jL8yQsi5C3Wu6D/Ghu61l4B2bAVm7XwE3Cdd9giduUcIjEwTNDkH+eqiieaidmEREpOCA0S1yB6WsUSMpPodRtMKMcoI+5bKjFhvlP/cz1Wyx/6lStSqedtXSQ5Jbb20xtYmBvBmazWgZzA3Ob2hxMAEhj1VXx6bOJMlJQuPh/qRourMGVjtkPurbW0e+CnxqI=",
+    "exportedAt": 1790733261777
+  }
+}

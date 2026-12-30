@@ -1,0 +1,74 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      net8.0-windows (not plain net8.0): this project uses WPF, which is a
+      Windows-only UI framework — unlike BurnLocker.Core, this one can only
+      be built on an actual Windows machine with the ".NET desktop
+      development" workload (Visual Studio installs this automatically if
+      you open BurnLocker.sln and it's missing; `dotnet workload` isn't
+      needed, the workload ships with the SDK's desktop pack).
+    -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- System.Windows.Forms.NotifyIcon is the standard, well-supported way
+         to put an icon in the Windows system tray — WPF itself has no
+         native tray API. Pulling in WinForms just for this one class is
+         the normal approach even in WPF-only apps; nothing else here uses
+         WinForms. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>BurnLocker</RootNamespace>
+    <AssemblyName>BurnLocker</AssemblyName>
+    <Product>Burn Locker</Product>
+    <Version>1.0.0</Version>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+
+    <!-- Distribution decision from the roadmap: a single self-contained
+         .exe, no installer. Publish with:
+           dotnet publish -c Release -r win-x64 -p:SelfContained=true -p:PublishSingleFile=true
+         (see windows/README.md for the full command and what it produces). -->
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+
+    <!-- No console window behind the app window. -->
+    <OutputType>WinExe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BurnLocker.Core\BurnLocker.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    Phase 2 (system-wide autofill): System.Windows.Automation.AutomationElement
+    and friends (what AutofillTarget.cs uses) need no explicit assembly
+    reference here. An earlier version of this file added bare
+    Reference entries for UIAutomationClient and UIAutomationTypes,
+    reasoning that UseWPF only pulls in the SERVER-side
+    System.Windows.Automation.Peers namespace (for exposing OUR OWN
+    controls), not the client one used to read/control OTHER apps.
+    That's still true, but it turns out Microsoft.WindowsDesktop.App
+    (the shared framework UseWPF/UseWindowsForms bring in above)
+    already supplies both assemblies on its own — confirmed on a real
+    build, where the explicit bare references just produced MSB3245
+    "could not locate assembly" plus MSB3243 "conflict, choosing
+    arbitrarily" warnings while AutomationElement/ValuePattern compiled
+    fine regardless. Removed as unneeded.
+  -->
+
+  <ItemGroup>
+    <Resource Include="Assets\icon.ico" />
+    <!-- Same reasoning as icon.ico above: compiled into the assembly as
+         embedded resources rather than shipped as loose files, so they're
+         still there in a single-file publish with nothing copied next to
+         the .exe. See SettingsView.xaml.cs's OpenLegalDocument(), which
+         reads these back out via Application.GetResourceStream() and opens
+         them in the user's default browser. -->
+    <Resource Include="Legal\PrivacyPolicy.html" />
+    <Resource Include="Legal\TermsOfService.html" />
+  </ItemGroup>
+
+</Project>

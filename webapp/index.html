@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Burn Locker</title>
+  <meta name="theme-color" content="#8b5a82" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="core/tools.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- First-time setup: no vault exists yet on this device -->
+    <section id="view-create" class="view">
+      <h1>Create your vault</h1>
+      <p class="hint">
+        Choose a master password. It's the only key to everything you save
+        here — it's never stored anywhere, so if you forget it, your vault
+        can't be recovered.
+      </p>
+      <form id="form-create">
+        <label>Master password
+          <div class="password-field">
+            <input type="password" id="create-password" minlength="8" required autocomplete="new-password" />
+            <button type="button" class="toggle-visibility-btn" data-target="create-password">👁</button>
+          </div>
+        </label>
+        <label>Confirm master password
+          <div class="password-field">
+            <input type="password" id="create-password-confirm" minlength="8" required autocomplete="new-password" />
+            <button type="button" class="toggle-visibility-btn" data-target="create-password-confirm">👁</button>
+          </div>
+        </label>
+        <p class="error" id="create-error"></p>
+        <button type="submit" class="primary full-width">Create vault</button>
+      </form>
+    </section>
+
+    <!-- Vault exists but is locked -->
+    <section id="view-unlock" class="view">
+      <h1>Unlock Burn Locker</h1>
+      <form id="form-unlock">
+        <label>Master password
+          <div class="password-field">
+            <input type="password" id="unlock-password" required autocomplete="current-password" autofocus />
+            <button type="button" class="toggle-visibility-btn" data-target="unlock-password">👁</button>
+          </div>
+        </label>
+        <p class="error" id="unlock-error"></p>
+        <button type="submit" class="primary full-width">Unlock</button>
+      </form>
+    </section>
+
+    <!-- Unlocked: list of saved entries -->
+    <section id="view-vault" class="view">
+      <header class="vault-header">
+        <input type="search" id="search-box" placeholder="Search..." />
+        <button id="btn-lock" title="Lock vault">Lock</button>
+      </header>
+      <ul id="entry-list"></ul>
+      <p id="empty-state" class="hint">No saved logins yet.</p>
+      <button id="btn-add" class="primary full-width">+ Add login</button>
+      <div class="transfer-row">
+        <button type="button" id="btn-open-export" class="link-btn">Export…</button>
+        <button type="button" id="btn-open-import" class="link-btn">Import…</button>
+      </div>
+      <button type="button" id="btn-open-tools" class="settings-btn full-width">Tools</button>
+      <button type="button" id="btn-open-security" class="settings-btn full-width">Settings</button>
+    </section>
+
+    <!-- Tools: password / passphrase / username generators and the strength tester (built by core/tools-ui.js) -->
+    <section id="view-tools" class="view">
+      <h1>Tools</h1>
+      <div id="tools-host"></div>
+      <div class="form-actions">
+        <button type="button" id="btn-close-tools">Back</button>
+      </div>
+    </section>
+
+    <!-- Export entries to an encrypted file, to move them to another device -->
+    <section id="view-export" class="view">
+      <h1>Export entries</h1>
+      <p class="hint">
+        Creates a file with all your saved logins, encrypted with your master
+        password. Safe to email to yourself, put in a cloud drive, or copy to
+        another device — it can't be read without that password.
+      </p>
+      <form id="form-export">
+        <label>Master password
+          <div class="password-field">
+            <input type="password" id="export-password" required autocomplete="current-password" />
+            <button type="button" class="toggle-visibility-btn" data-target="export-password">👁</button>
+          </div>
+        </label>
+        <p class="error" id="export-error"></p>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-export">Cancel</button>
+          <button type="submit" class="primary">Export</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Import entries from a previously exported encrypted file -->
+    <section id="view-import" class="view">
+      <h1>Import entries</h1>
+      <p class="hint">
+        Adds the entries from an exported file into this vault. Safe to run
+        more than once — matching entries (by title + username) are updated
+        in place instead of duplicated, and unchanged ones are left alone.
+      </p>
+      <form id="form-import">
+        <label>Export file
+          <input type="file" id="import-file" accept=".json,application/json" required />
+        </label>
+        <label>Password used to create that export
+          <div class="password-field">
+            <input type="password" id="import-password" required autocomplete="off" />
+            <button type="button" class="toggle-visibility-btn" data-target="import-password">👁</button>
+          </div>
+        </label>
+        <p class="error" id="import-error"></p>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-import">Cancel</button>
+          <button type="submit" class="primary">Import</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Settings hub: appearance, duress password, delete vault -->
+    <section id="view-security" class="view">
+      <h1>Settings</h1>
+
+      <div class="security-section">
+        <h2>Appearance</h2>
+        <label class="select-row">
+          <span>Theme</span>
+          <select id="theme-select">
+            <option value="system">Match system</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="security-section">
+        <h2>Duress password</h2>
+        <p class="hint">
+          A second password you can type at the unlock screen instead of
+          your real master password. It never unlocks anything — it
+          silently and permanently deletes this vault, and the app looks
+          exactly like it did before a vault ever existed here. For
+          situations where you might be pressured to unlock it for someone.
+        </p>
+        <p class="hint" id="duress-status"></p>
+        <button type="button" id="btn-setup-duress" class="link-btn">Set up duress password…</button>
+        <button type="button" id="btn-remove-duress" class="link-btn">Remove duress password…</button>
+      </div>
+
+      <div class="security-section">
+        <h2>Delete vault</h2>
+        <p class="hint">
+          Permanently deletes every saved login on this device. Only this
+          vault's data is removed — nothing else in this browser or app is
+          touched. This can't be undone.
+        </p>
+        <button type="button" id="btn-open-burn" class="danger">Delete vault…</button>
+      </div>
+
+      <div class="security-section">
+        <h2>Legal</h2>
+        <a class="link-btn" href="terms.html" target="_blank" rel="noopener">Terms of Service</a>
+        <a class="link-btn" href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="btn-cancel-security">Back</button>
+      </div>
+    </section>
+
+    <!-- Delete vault: requires re-entering the master password to confirm -->
+    <section id="view-burn-confirm" class="view">
+      <h1>Delete vault</h1>
+      <p class="hint">
+        This permanently deletes every saved login. It cannot be undone.
+        Enter your master password to confirm.
+      </p>
+      <form id="form-burn-confirm">
+        <label>Master password
+          <div class="password-field">
+            <input type="password" id="burn-password" required autocomplete="current-password" />
+            <button type="button" class="toggle-visibility-btn" data-target="burn-password">👁</button>
+          </div>
+        </label>
+        <p class="error" id="burn-error"></p>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-burn">Cancel</button>
+          <button type="submit" class="danger">Permanently delete vault</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Set up a duress password -->
+    <section id="view-duress-setup" class="view">
+      <h1>Set up duress password</h1>
+      <p class="hint">
+        Choose a password that is NOT your master password. If it's ever
+        typed at the unlock screen, this vault is wiped instead of
+        unlocked.
+      </p>
+      <form id="form-duress-setup">
+        <label>Master password (to confirm it's really you)
+          <div class="password-field">
+            <input type="password" id="duress-setup-master" required autocomplete="current-password" />
+            <button type="button" class="toggle-visibility-btn" data-target="duress-setup-master">👁</button>
+          </div>
+        </label>
+        <label>New duress password
+          <div class="password-field">
+            <input type="password" id="duress-setup-password" minlength="8" required autocomplete="off" />
+            <button type="button" class="toggle-visibility-btn" data-target="duress-setup-password">👁</button>
+          </div>
+        </label>
+        <label>Confirm duress password
+          <div class="password-field">
+            <input type="password" id="duress-setup-confirm" minlength="8" required autocomplete="off" />
+            <button type="button" class="toggle-visibility-btn" data-target="duress-setup-confirm">👁</button>
+          </div>
+        </label>
+        <p class="error" id="duress-setup-error"></p>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-duress-setup">Cancel</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Remove the duress password -->
+    <section id="view-duress-remove" class="view">
+      <h1>Remove duress password</h1>
+      <p class="hint">Enter your master password to turn off the duress password.</p>
+      <form id="form-duress-remove">
+        <label>Master password
+          <div class="password-field">
+            <input type="password" id="duress-remove-master" required autocomplete="current-password" />
+            <button type="button" class="toggle-visibility-btn" data-target="duress-remove-master">👁</button>
+          </div>
+        </label>
+        <p class="error" id="duress-remove-error"></p>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-duress-remove">Cancel</button>
+          <button type="submit" class="primary">Remove</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Add / edit a single entry -->
+    <section id="view-entry-form" class="view">
+      <h1 id="entry-form-title">Add login</h1>
+      <form id="form-entry">
+        <input type="hidden" id="entry-id" />
+        <label>Title
+          <input type="text" id="entry-title" required placeholder="e.g. Gmail" />
+        </label>
+        <label>Username / email
+          <input type="text" id="entry-username" autocomplete="off" />
+        </label>
+        <label>Password
+          <div class="password-row">
+            <input type="password" id="entry-password" autocomplete="off" />
+            <button type="button" id="btn-toggle-password" class="toggle-visibility-btn" data-target="entry-password">👁</button>
+            <button type="button" id="btn-generate" title="Generate a strong password">Generate</button>
+          </div>
+        </label>
+        <div id="entry-strength"></div>
+        <div id="gen-host"></div>
+        <label>Website (optional)
+          <input type="text" id="entry-url" placeholder="example.com" />
+        </label>
+        <label>Notes (optional)
+          <textarea id="entry-notes" rows="2"></textarea>
+        </label>
+        <div class="form-actions">
+          <button type="button" id="btn-cancel-entry">Cancel</button>
+          <button type="button" id="btn-delete-entry" class="danger">Delete</button>
+          <button type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </section>
+
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

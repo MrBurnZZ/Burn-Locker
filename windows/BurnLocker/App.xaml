@@ -1,0 +1,23 @@
+<Application x:Class="BurnLocker.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             ShutdownMode="OnExplicitShutdown">
+    <!--
+      ShutdownMode="OnExplicitShutdown": closing the main window must NOT
+      exit the app — Burn Locker stays resident in the system tray (the
+      roadmap's settled "System tray" decision), so the app only actually
+      shuts down when App.xaml.cs calls Shutdown() itself, from the tray
+      menu's Exit item. See MainWindow.xaml.cs's Closing handler.
+    -->
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles.xaml" />
+                <!-- The theme dictionary (Light.xaml or Dark.xaml) is added
+                     here at runtime by App.xaml.cs, before any window is
+                     shown, based on the saved preference or (if none was
+                     ever saved) whatever Windows itself is set to. -->
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

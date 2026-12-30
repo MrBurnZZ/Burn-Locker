@@ -1,0 +1,26 @@
+<UserControl x:Class="BurnLocker.Views.DuressSetupView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:BurnLocker.Views">
+    <StackPanel>
+        <TextBlock Text="Set up duress password" Style="{StaticResource Heading1}" />
+        <TextBlock Style="{StaticResource HintText}"
+                    Text="Entering this password at the unlock screen instead of your real master password silently deletes the vault, then shows the normal 'no vault yet' screen — no warning, no confirmation. Use it only if you understand that means permanent, unrecoverable deletion." />
+
+        <TextBlock Text="Current master password" Style="{StaticResource FieldLabel}" />
+        <local:PasswordField x:Name="MasterPasswordBox" />
+
+        <TextBlock Text="New duress password" Style="{StaticResource FieldLabel}" />
+        <local:PasswordField x:Name="DuressPasswordBox" />
+
+        <TextBlock Text="Confirm duress password" Style="{StaticResource FieldLabel}" />
+        <local:PasswordField x:Name="ConfirmPasswordBox" />
+
+        <TextBlock x:Name="ErrorText" Style="{StaticResource ErrorText}" Visibility="Collapsed" />
+
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Set Duress Password" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="OnSetClick" />
+            <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Click="OnCancelClick" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

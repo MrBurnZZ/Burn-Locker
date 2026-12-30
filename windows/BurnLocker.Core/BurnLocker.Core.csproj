@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      Deliberately plain net8.0, not net8.0-windows: nothing in this project
+      touches WPF or any Windows-only API. Keeping it a normal cross-platform
+      library means it can be built and tested anywhere .NET runs, same as
+      how core/crypto.js only needs Node, not a browser, to run its tests.
+    -->
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>BurnLocker.Core</RootNamespace>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+</Project>

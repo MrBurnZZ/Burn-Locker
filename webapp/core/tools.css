@@ -1,0 +1,133 @@
+/* core/tools.css - styles for the Tools screen, the generator panel on the
+   add/edit form, and the strength meter. Shared by the extension and webapp;
+   it only uses the colour variables both stylesheets already define. */
+
+:root {
+  --strength-0: #c0392b;
+  --strength-1: #d9822b;
+  --strength-2: #b8962e;
+  --strength-3: #5f9a45;
+  --strength-4: #2f8f5b;
+}
+:root[data-theme="dark"] {
+  --strength-0: #ff7b70;
+  --strength-1: #f0a45a;
+  --strength-2: #d8bb5a;
+  --strength-3: #86c26b;
+  --strength-4: #5ec98c;
+}
+
+[hidden] { display: none !important; }
+
+/* ---- strength meter ---- */
+.strength { margin-top: 6px; }
+.strength-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--border);
+  overflow: hidden;
+}
+.strength-fill {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 3px;
+  background: var(--strength-0);
+  transition: width 0.15s ease, background-color 0.15s ease;
+}
+.strength[data-score="0"] .strength-fill { background: var(--strength-0); }
+.strength[data-score="1"] .strength-fill { background: var(--strength-1); }
+.strength[data-score="2"] .strength-fill { background: var(--strength-2); }
+.strength[data-score="3"] .strength-fill { background: var(--strength-3); }
+.strength[data-score="4"] .strength-fill { background: var(--strength-4); }
+.strength-text {
+  margin-top: 4px;
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.strength-tips {
+  margin: 4px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ---- tabs ---- */
+.tools-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.tools-tab {
+  flex: 1;
+  padding: 6px 2px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--text-muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.tools-tab:hover { background: none; color: var(--text); }
+.tools-tab[aria-selected="true"] {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ---- panels / options ---- */
+.tools-panel, .tools-options { display: flex; flex-direction: column; gap: 10px; }
+.tools-options { gap: 8px; margin-top: 2px; }
+.gen-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.tools-output {
+  min-height: 2.6em;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.4;
+  word-break: break-all;
+  user-select: all;
+}
+.tools-inputrow { display: flex; gap: 4px; }
+.tools-input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.tools-eye { flex-shrink: 0; }
+.tools-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.tools-checks { display: flex; gap: 12px; flex-wrap: wrap; }
+.tools-check {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+}
+.tools-check input { width: auto; margin: 0; }
+.tools-select { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.tools-slider {
+  display: grid;
+  grid-template-columns: auto 1fr 2.5em;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.tools-slider input[type="range"] { width: 100%; padding: 0; margin: 0; }
+.tools-slider-value { text-align: right; color: var(--text-muted); }
+
+/* ---- finishing touches ---- */
+.tools-slider input[type="range"], .tools-check input { accent-color: var(--primary); }
+#view-tools .form-actions { margin-top: 16px; }

@@ -1,0 +1,26 @@
+# Build output
+bin/
+obj/
+publish/
+*.user
+.vs/
+DerivedData/
+.build/
+xcuserdata/
+*.xcuserstate
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.swp
+
+# Release artifacts (upload these to GitHub Releases instead of committing them)
+dist/
+*.zip
+*.exe
+*.msix
+*.ipa
+
+# Never commit real vault data or exports
+*.vault
+burn-locker-export-*.json

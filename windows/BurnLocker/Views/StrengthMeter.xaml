@@ -1,0 +1,19 @@
+<UserControl x:Class="BurnLocker.Views.StrengthMeter"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Hidden until Update() is called with a non-empty password. -->
+    <StackPanel x:Name="Root" Visibility="Collapsed" Margin="0,0,0,10">
+        <Border Height="6" CornerRadius="3" Background="{DynamicResource AppBorderBrush}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition x:Name="FillColumn" Width="0*" />
+                    <ColumnDefinition x:Name="RestColumn" Width="1*" />
+                </Grid.ColumnDefinitions>
+                <Border x:Name="Fill" Grid.Column="0" CornerRadius="3" />
+            </Grid>
+        </Border>
+        <TextBlock x:Name="LabelText" Margin="0,4,0,0" FontSize="12" Foreground="{DynamicResource MutedTextBrush}" />
+        <TextBlock x:Name="TipsText" Margin="0,2,0,0" FontSize="12" TextWrapping="Wrap"
+                   Foreground="{DynamicResource MutedTextBrush}" Visibility="Collapsed" />
+    </StackPanel>
+</UserControl>

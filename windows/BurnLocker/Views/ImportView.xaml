@@ -1,0 +1,27 @@
+<UserControl x:Class="BurnLocker.Views.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:BurnLocker.Views">
+    <StackPanel>
+        <TextBlock Text="Import entries" Style="{StaticResource Heading1}" />
+        <TextBlock Style="{StaticResource HintText}"
+                    Text="Merges entries from an export file (from Burn Locker, the browser extension, or the webapp) into this vault. Matching is by title + username: a match with a newer timestamp updates the existing entry, anything else is added as new." />
+
+        <TextBlock Text="Export file" Style="{StaticResource FieldLabel}" />
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+            <Button Content="Choose File..." Style="{StaticResource SecondaryButton}" Click="OnChooseFileClick" />
+            <TextBlock x:Name="FileNameText" Text="No file chosen" Style="{StaticResource HintText}"
+                        Margin="8,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TextBlock Text="Password for that export file" Style="{StaticResource FieldLabel}" />
+        <local:PasswordField x:Name="ImportPasswordField" />
+
+        <TextBlock x:Name="ErrorText" Style="{StaticResource ErrorText}" Visibility="Collapsed" />
+
+        <StackPanel Orientation="Horizontal">
+            <Button Content="Import" Style="{StaticResource PrimaryButton}" IsDefault="True" Click="OnImportClick" />
+            <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Click="OnCancelClick" />
+        </StackPanel>
+    </StackPanel>
+</UserControl>

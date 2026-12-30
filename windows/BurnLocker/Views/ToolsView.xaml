@@ -1,0 +1,131 @@
+<UserControl x:Class="BurnLocker.Views.ToolsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:BurnLocker.Views">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock Text="Tools" Style="{StaticResource Heading1}" />
+            <TextBlock Style="{StaticResource HintText}"
+                       Text="Everything here is generated on this device. Nothing is saved, and it is cleared when you leave this screen or lock." />
+
+            <!-- Tab row -->
+            <WrapPanel Margin="0,0,0,12">
+                <Button x:Name="PasswordTab" Content="Password" Click="OnTabClick" Tag="password" />
+                <Button x:Name="PassphraseTab" Content="Passphrase" Click="OnTabClick" Tag="passphrase" />
+                <Button x:Name="UsernameTab" Content="Username" Click="OnTabClick" Tag="username" />
+                <Button x:Name="StrengthTab" Content="Strength" Click="OnTabClick" Tag="strength" />
+            </WrapPanel>
+
+            <!-- ============ Password ============ -->
+            <StackPanel x:Name="PasswordPanel">
+                <TextBox x:Name="PasswordOut" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="15"
+                         MinHeight="56" Margin="0,0,0,8" />
+                <v:StrengthMeter x:Name="PasswordMeter" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <Button Content="Generate" Style="{StaticResource PrimaryButton}" Click="OnPasswordGenerate" />
+                    <Button Content="Copy" Style="{StaticResource SecondaryButton}" Click="OnPasswordCopy" />
+                </StackPanel>
+                <v:PasswordOptionsPanel x:Name="PasswordOptionsControl" />
+            </StackPanel>
+
+            <!-- ============ Passphrase ============ -->
+            <StackPanel x:Name="PassphrasePanel" Visibility="Collapsed">
+                <TextBox x:Name="PassphraseOut" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="15"
+                         MinHeight="56" Margin="0,0,0,8" />
+                <v:StrengthMeter x:Name="PassphraseMeter" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <Button Content="Generate" Style="{StaticResource PrimaryButton}" Click="OnPassphraseGenerate" />
+                    <Button Content="Copy" Style="{StaticResource SecondaryButton}" Click="OnPassphraseCopy" />
+                </StackPanel>
+                <Grid Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="32" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Words" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Slider x:Name="WordsSlider" Grid.Column="1" Minimum="3" Maximum="12" TickFrequency="1"
+                            IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="OnPassphraseOptionChanged" />
+                    <TextBlock x:Name="WordsValue" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <TextBlock Text="Separator" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="PassphraseSeparator" Margin="0,0,0,8" SelectionChanged="OnPassphraseOptionChanged">
+                    <ComboBoxItem Content="Hyphen  -" Tag="-" />
+                    <ComboBoxItem Content="Period  ." Tag="." />
+                    <ComboBoxItem Content="Underscore  _" Tag="_" />
+                    <ComboBoxItem Content="Space" Tag="space" />
+                    <ComboBoxItem Content="None" Tag="none" />
+                    <ComboBoxItem Content="Random symbols" Tag="random" />
+                </ComboBox>
+                <WrapPanel Margin="0,0,0,8">
+                    <CheckBox x:Name="PassphraseCaps" Content="Capitalize words" Margin="0,0,16,0"
+                              Foreground="{DynamicResource TextBrush}" Click="OnPassphraseOptionChanged" />
+                    <CheckBox x:Name="PassphraseNumber" Content="Add a number"
+                              Foreground="{DynamicResource TextBrush}" Click="OnPassphraseOptionChanged" />
+                </WrapPanel>
+                <TextBlock x:Name="PassphraseHint" Style="{StaticResource HintText}" />
+            </StackPanel>
+
+            <!-- ============ Username ============ -->
+            <StackPanel x:Name="UsernamePanel" Visibility="Collapsed">
+                <TextBox x:Name="UsernameOut" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="15"
+                         MinHeight="56" Margin="0,0,0,8" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                    <Button Content="Generate" Style="{StaticResource PrimaryButton}" Click="OnUsernameGenerate" />
+                    <Button Content="Copy" Style="{StaticResource SecondaryButton}" Click="OnUsernameCopy" />
+                </StackPanel>
+                <TextBlock x:Name="UsernameHint" Style="{StaticResource HintText}" Visibility="Collapsed" />
+                <TextBlock Text="Style" Style="{StaticResource FieldLabel}" />
+                <ComboBox x:Name="UsernameStyleCombo" Margin="0,0,0,8" SelectionChanged="OnUsernameOptionChanged">
+                    <ComboBoxItem Content="Two words" Tag="words" />
+                    <ComboBoxItem Content="Random letters and digits" Tag="random" />
+                    <ComboBoxItem Content="Email alias tag" Tag="alias" />
+                </ComboBox>
+                <Grid x:Name="UsernameLengthRow" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="32" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Length" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Slider x:Name="UsernameLengthSlider" Grid.Column="1" Minimum="6" Maximum="24" TickFrequency="1"
+                            IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="OnUsernameOptionChanged" />
+                    <TextBlock x:Name="UsernameLengthValue" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <StackPanel x:Name="UsernameSeparatorRow">
+                    <TextBlock Text="Separator" Style="{StaticResource FieldLabel}" />
+                    <ComboBox x:Name="UsernameSeparator" Margin="0,0,0,8" SelectionChanged="OnUsernameOptionChanged">
+                        <ComboBoxItem Content="None" Tag="none" />
+                        <ComboBoxItem Content="Hyphen  -" Tag="-" />
+                        <ComboBoxItem Content="Underscore  _" Tag="_" />
+                        <ComboBoxItem Content="Period  ." Tag="." />
+                    </ComboBox>
+                </StackPanel>
+                <Grid x:Name="UsernameDigitsRow" Margin="0,0,0,8">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="32" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Digits" VerticalAlignment="Center" Margin="0,0,10,0" />
+                    <Slider x:Name="UsernameDigitsSlider" Grid.Column="1" Minimum="0" Maximum="6" TickFrequency="1"
+                            IsSnapToTickEnabled="True" VerticalAlignment="Center" ValueChanged="OnUsernameOptionChanged" />
+                    <TextBlock x:Name="UsernameDigitsValue" Grid.Column="2" HorizontalAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <CheckBox x:Name="UsernameCaps" Content="Capitalize" Margin="0,0,0,8"
+                          Foreground="{DynamicResource TextBrush}" Click="OnUsernameOptionChanged" />
+            </StackPanel>
+
+            <!-- ============ Strength ============ -->
+            <StackPanel x:Name="StrengthPanel" Visibility="Collapsed">
+                <TextBlock Text="Password to test" Style="{StaticResource FieldLabel}" />
+                <v:PasswordField x:Name="StrengthField" />
+                <v:StrengthMeter x:Name="StrengthMeterControl" />
+                <TextBlock Style="{StaticResource HintText}"
+                           Text="This is an estimate of how hard the password is to guess. It is checked on this device only." />
+            </StackPanel>
+
+            <Button Content="Back" Style="{StaticResource LinkButton}" Margin="0,12,0,0" Click="OnBackClick" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

@@ -1,0 +1,301 @@
+* { box-sizing: border-box; }
+
+/*
+ * Colors live as custom properties so dark mode (toggled in Settings) is
+ * just a second set of values under [data-theme="dark"], rather than a
+ * parallel stylesheet — every rule below references a variable instead of
+ * a literal color, so both themes stay in sync automatically.
+ */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff; /* card / input / button backgrounds */
+  --text: #1a1a1a;
+  --text-muted: #666;
+  --border: #ccc;
+  --hover: #f0f0f0; /* neutral button hover */
+  --hover-accent: #f5eef4; /* entry row hover — light mauve tint */
+  --primary: #8b5a82;
+  --primary-dark: #6e4568;
+  --danger: #b3261e;
+  --danger-border: #e0b4b1;
+  --toast-bg: #1a1a1a;
+  --toast-text: #ffffff;
+}
+
+:root[data-theme="dark"] {
+  --bg: #121212;
+  --surface: #1e1e1e;
+  --text: #f2f2f2;
+  --text-muted: #aaaaaa;
+  --border: #444444;
+  --hover: #2a2a2a;
+  --hover-accent: #33283a;
+  --primary: #b57fac;
+  --primary-dark: #96628d;
+  --danger: #ff7b70;
+  --danger-border: #6b2e2a;
+  --toast-bg: #f2f2f2;
+  --toast-text: #1a1a1a;
+}
+
+body {
+  width: 340px;
+  min-height: 200px;
+  margin: 0;
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+}
+
+h1 {
+  font-size: 16px;
+  margin: 0 0 12px;
+}
+
+h2 {
+  color: var(--text);
+}
+
+.view { display: none; }
+.view.active { display: block; }
+
+.hint {
+  color: var(--text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+form { display: flex; flex-direction: column; gap: 10px; }
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text);
+}
+
+input, textarea, select {
+  font-size: 14px;
+  padding: 7px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+}
+
+select {
+  cursor: pointer;
+}
+
+textarea { resize: vertical; }
+
+button {
+  font-size: 13px;
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+
+button:hover { background: var(--hover); }
+
+button.primary {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: white;
+}
+button.primary:hover { background: var(--primary-dark); opacity: 0.88; }
+
+button.danger {
+  color: var(--danger);
+  border-color: var(--danger-border);
+}
+
+.error {
+  color: var(--danger);
+  font-size: 12px;
+  min-height: 14px;
+  margin: 0;
+}
+
+.vault-header {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.vault-header input { flex: 1; }
+
+#entry-list {
+  list-style: none;
+  margin: 0 0 10px;
+  padding: 0;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px;
+  border-radius: 6px;
+  cursor: default;
+}
+.entry-row:hover { background: var(--hover-accent); }
+
+.entry-info { display: flex; flex-direction: column; overflow: hidden; }
+.entry-info .title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.entry-info .username { color: var(--text-muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.site-badge {
+  align-self: flex-start;
+  background: var(--hover-accent);
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+  margin: 2px 0;
+}
+
+.entry-actions { display: flex; gap: 3px; flex-shrink: 0; }
+.entry-actions button { padding: 4px 6px; font-size: 11px; }
+.entry-actions .fill-btn {
+  background: var(--primary-dark);
+  border-color: var(--primary-dark);
+  color: white;
+}
+.entry-actions .fill-btn:hover { background: var(--primary-dark); opacity: 0.88; }
+
+.password-row { display: flex; gap: 4px; }
+.password-row input { flex: 1; }
+.password-row button { flex-shrink: 0; }
+
+/* A show/hide eye button overlaid on the right edge of a password input.
+   Used for every password field that isn't already inside a .password-row
+   (which lays its own toggle + Generate button out in a row instead). */
+.password-field {
+  position: relative;
+  display: flex;
+}
+.password-field input {
+  flex: 1;
+  padding-right: 32px;
+}
+.toggle-visibility-btn {
+  border: none;
+  background: none;
+  padding: 4px 6px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--text-muted);
+}
+.toggle-visibility-btn:hover { background: none; color: var(--text); }
+.toggle-visibility-btn.showing { color: var(--primary); }
+.password-field .toggle-visibility-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+.form-actions .primary { margin-left: auto; }
+
+.transfer-row {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.settings-btn {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.link-btn {
+  border: none;
+  background: none;
+  color: var(--primary);
+  font-size: 12px;
+  padding: 4px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.link-btn:hover { background: none; color: var(--primary-dark); }
+
+.security-section {
+  margin-bottom: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.security-section:last-of-type { border-bottom: none; }
+.security-section h2 {
+  font-size: 13px;
+  margin: 0 0 6px;
+}
+.security-section .link-btn,
+.security-section .danger {
+  display: inline-block;
+  margin-top: 6px;
+  margin-right: 8px;
+}
+
+/* A settings row: a label on the left, one control (currently just the
+   theme <select>) on the right. Was previously a checkbox styled as an
+   on/off switch for a plain light/dark toggle; replaced with a 3-way
+   System/Light/Dark select so "follow whatever the OS is set to" is a
+   choice you can always come back to, not just a one-time default — see
+   popup.js's loadTheme/applyTheme and the Windows app's SettingsView,
+   which this now matches. */
+.select-row {
+  display: flex;
+  flex-direction: row; /* overrides the global `label { flex-direction: column }` above */
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 6px;
+}
+.select-row select {
+  flex-shrink: 0;
+}
+
+.toast {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

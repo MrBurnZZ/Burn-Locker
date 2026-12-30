@@ -1,0 +1,70 @@
+<UserControl x:Class="BurnLocker.Views.EntryFormView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:v="clr-namespace:BurnLocker.Views">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel>
+            <TextBlock x:Name="HeadingText" Style="{StaticResource Heading1}" />
+
+            <TextBlock Text="Title" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="TitleBox" />
+
+            <TextBlock Text="Username" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="UsernameBox" />
+
+            <TextBlock Text="Password" Style="{StaticResource FieldLabel}" />
+            <Grid Margin="0,0,0,12">
+                <!--
+                  A PasswordBox and a TextBox stacked on the same cell, only one
+                  visible at a time — WPF's PasswordBox never shows plaintext
+                  (a real security feature, not an oversight), so "show/hide" is
+                  implemented by swapping to a plain TextBox instead of trying to
+                  un-mask the PasswordBox itself. OnToggleShowClick copies the
+                  value across whichever way it's switching.
+                -->
+                <PasswordBox x:Name="PasswordHidden" Margin="0" PasswordChanged="OnPasswordInputChanged" />
+                <TextBox x:Name="PasswordVisible" Margin="0" Visibility="Collapsed" TextChanged="OnPasswordTextChanged" />
+            </Grid>
+            <StackPanel Orientation="Horizontal" Margin="0,-6,0,12">
+                <Button x:Name="ToggleShowButton" Content="Show" Style="{StaticResource LinkButton}" Click="OnToggleShowClick" />
+                <Button Content="Generate" Style="{StaticResource LinkButton}" Click="OnGenerateClick" />
+            </StackPanel>
+
+            <v:StrengthMeter x:Name="EntryStrength" />
+
+            <!--
+              Inline generator: opened by the Generate link. Nothing is applied to
+              the password field until "Use this password" is pressed, and the
+              preview is discarded when the panel closes or the form is left.
+            -->
+            <Border x:Name="GeneratorPanel" Visibility="Collapsed" Padding="12" Margin="0,0,0,12" CornerRadius="6"
+                    BorderThickness="1" BorderBrush="{DynamicResource AppBorderBrush}"
+                    Background="{DynamicResource SurfaceBrush}">
+                <StackPanel>
+                    <TextBox x:Name="GeneratedBox" IsReadOnly="True" TextWrapping="Wrap" FontFamily="Consolas" FontSize="14"
+                             MinHeight="44" Margin="0,0,0,8" />
+                    <v:StrengthMeter x:Name="GeneratedMeter" />
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                        <Button Content="Use this password" Style="{StaticResource PrimaryButton}" Click="OnUseGeneratedClick" />
+                        <Button Content="Regenerate" Style="{StaticResource SecondaryButton}" Click="OnRegenerateClick" />
+                        <Button Content="Close" Style="{StaticResource SecondaryButton}" Click="OnCloseGeneratorClick" />
+                    </StackPanel>
+                    <v:PasswordOptionsPanel x:Name="GeneratorOptions" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="Website (optional)" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="UrlBox" />
+
+            <TextBlock Text="Notes (optional)" Style="{StaticResource FieldLabel}" />
+            <TextBox x:Name="NotesBox" Height="60" AcceptsReturn="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto" />
+
+            <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+                <Button Content="Save" Style="{StaticResource PrimaryButton}" Click="OnSaveClick" />
+                <Button Content="Cancel" Style="{StaticResource SecondaryButton}" Click="OnCancelClick" />
+                <Button x:Name="DeleteButton" Content="Delete" Style="{StaticResource DangerButton}"
+                        HorizontalAlignment="Right" Click="OnDeleteClick" Visibility="Collapsed" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

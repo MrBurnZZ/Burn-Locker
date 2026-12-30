@@ -1,0 +1,57 @@
+# Builds the Windows app on GitHub's own Windows machines, so you don't need
+# Visual Studio or the .NET SDK installed locally.
+#
+#   - Every push (and the "Run workflow" button on the Actions tab) builds the
+#     .exe, runs the tests and attaches the .exe to the run as a download.
+#   - Pushing a tag like v1.0.0 also publishes it on a GitHub Release
+#     (marked pre-release while you're testing).
+name: Windows build
+
+on:
+  push:
+    branches: ['**']
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write   # only used to attach the .exe to a Release on tag pushes
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Publish single-file .exe (self-contained, win-x64)
+        run: >
+          dotnet publish windows/BurnLocker/BurnLocker.csproj -c Release -r win-x64
+          -p:SelfContained=true -p:PublishSingleFile=true -o publish
+
+      - name: Name the .exe with its version
+        shell: pwsh
+        run: |
+          $xml = [xml](Get-Content windows/BurnLocker/BurnLocker.csproj)
+          $version = ($xml.Project.PropertyGroup | ForEach-Object { $_.Version } | Where-Object { $_ })[0]
+          Copy-Item publish/BurnLocker.exe "BurnLocker-$version-win-x64.exe"
+          "EXE_NAME=BurnLocker-$version-win-x64.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      # Runs even if the publish step failed, so one run shows every problem at once.
+      - name: Run tests
+        if: always()
+        run: dotnet test windows/BurnLocker.Tests/BurnLocker.Tests.csproj -c Release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.EXE_NAME }}
+          path: ${{ env.EXE_NAME }}
+
+      - name: Attach to GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.EXE_NAME }}
+          prerelease: true

@@ -1,0 +1,38 @@
+<Window x:Class="BurnLocker.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Burn Locker"
+        Width="480" Height="680" MinWidth="480" MinHeight="520"
+        Background="{DynamicResource WindowBackgroundBrush}"
+        Icon="Assets/icon.ico"
+        WindowStartupLocation="CenterScreen">
+    <!--
+      This window is the app's one and only navigation host — it never
+      closes itself in the ordinary sense (see Closing handler in the
+      code-behind and App.xaml's ShutdownMode): closing it just hides it to
+      the tray, the same way switching away from the extension's popup
+      doesn't actually end anything, it just stops being visible. Every
+      screen (create/unlock/vault list/entry form/settings/...) is a
+      UserControl swapped into HostContent below by MainWindow.xaml.cs,
+      which is also where all the "which screen comes after this one"
+      decisions live — the individual views just call back into it.
+    -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ContentControl x:Name="HostContent" Grid.Row="0" Margin="20" />
+
+        <Border Grid.Row="1"
+                Background="{DynamicResource SurfaceBrush}"
+                BorderBrush="{DynamicResource AppBorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="16,8"
+                x:Name="ToastBar"
+                Visibility="Collapsed">
+            <TextBlock x:Name="ToastText" Foreground="{DynamicResource MutedTextBrush}" FontSize="12" />
+        </Border>
+    </Grid>
+</Window>
